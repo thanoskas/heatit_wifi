@@ -11,12 +11,25 @@
 
 Local (LAN-only, no cloud) Home Assistant integration for the **Heatit WiFi6** and **Heatit WiFi7** thermostats by Heatit, using the thermostats' built-in HTTP API.
 
+> **WiFi7 owners, read this first:** the integration itself needs no cloud and no account, but a WiFi7 **thermostat** currently needs internet access of its own. See [Internet access](#internet-access).
+
 Developed and maintained by [Smart Home Hellas](mailto:info@smarthomehellas.gr), building on the original `heatit_wifi6` community integration by [mattik-gh](https://github.com/mattik-gh/heatit_wifi6) (see [Credits](#credits)).
 
 🇬🇷 Οδηγίες στα ελληνικά: [README.el.md](README.el.md)
 
 ## Disclaimer
 This is a third-party integration, not affiliated with Heatit. Use it at your own risk.
+
+## Internet access
+This integration never talks to a cloud service. It polls the thermostat over your own network and needs no account, no API key and no port forwarding.
+
+The WiFi7 **thermostat itself** is a different matter. Heatit confirmed to us on 2026-11-20 that a WiFi7 does not currently work on a network without internet access, because of a bug in the thermostat's API, and that an OTA firmware update will fix it. They gave it high priority but no committed date.
+
+Until that update ships: a WiFi7 on an isolated IoT VLAN with no route to the internet will not work properly, and this integration cannot work around it, because the thermostat's own API is what misbehaves. Either give the WiFi7 internet access, or wait for Heatit's update.
+
+Two notes to keep this honest:
+* Heatit's answer was about the WiFi7. We have not tested a WiFi6 on a network without internet access, so we make no claim either way for that model.
+* This is device firmware, not integration code. Please do not open an issue here for it - there is nothing this integration can fix. The [Heatit support page](https://www.heatit.com/support/) is the right address.
 
 ## Supported devices
 | Device | Firmware | Discovery |
@@ -93,6 +106,7 @@ Version 2.0.0 renamed the integration from *Heatit WiFi6* (domain `heatit_wifi6`
 * **Device stopped updating after a router change:** the thermostat got a new IP. Use **⋮ → Reconfigure** on the entry (or wait for mDNS to update it automatically on WiFi7/WiFi6 V2).
 * **Floor/external temperature shows unavailable:** the sensor is disconnected or the wrong NTC type is selected (the firmware reports 100 °C in that case).
 * **A setting does not stick:** the firmware can briefly report the previous value after a write. The integration keeps the value you set until the next poll confirms it.
+* **WiFi7 unreachable or behaving oddly on a network without internet:** this is the known firmware issue described under [Internet access](#internet-access), not an integration bug.
 * For bug reports use the [issue tracker](https://github.com/thanoskas/heatit_wifi/issues) and attach the diagnostics download from the device page (it is redacted).
 
 ## Development
