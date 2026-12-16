@@ -119,6 +119,8 @@ Unit tests use `pytest-homeassistant-custom-component` with a mocked device and 
 The device API is documented in `custom_components/heatit_wifi/docs/Heatit_WiFi6_OpenAPI_v70.yaml`. Parameters can also be changed directly with an HTTP POST to `/api/parameters`.
 
 ## Version history
+* **2.2.2**
+    * Documentation and metadata only. The README now says plainly that a WiFi7 thermostat currently needs internet access of its own, see [Internet access](#internet-access): the integration is cloud-free, the device firmware is not yet. The manifest gained its Home Assistant category (`climate.thermostats_heating`).
 * **2.2.1**
     * Packaging only, nothing changes in how the integration works. The HACS validation now runs with no `ignore` keys: HACS reads the brand images the integration ships in `custom_components/heatit_wifi/brand/` instead of the Home Assistant brands CDN, so the icon and the logo come from this repository. This is what a submission to the HACS default repository list requires.
 * **2.2.0**
