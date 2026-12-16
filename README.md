@@ -105,6 +105,8 @@ Unit tests use `pytest-homeassistant-custom-component` with a mocked device and 
 The device API is documented in `custom_components/heatit_wifi/docs/Heatit_WiFi6_OpenAPI_v70.yaml`. Parameters can also be changed directly with an HTTP POST to `/api/parameters`.
 
 ## Version history
+* **2.2.1**
+    * Packaging only, nothing changes in how the integration works. The HACS validation now runs with no `ignore` keys: HACS reads the brand images the integration ships in `custom_components/heatit_wifi/brand/` instead of the Home Assistant brands CDN, so the icon and the logo come from this repository. This is what a submission to the HACS default repository list requires.
 * **2.2.0**
     * New: **Low temperature protection** on a WiFi7 (device parameter `lowTemperatureProtection`). A configuration number, disabled by default, that takes whole degrees from 0 to 10. Contributed by [@pkasarda](https://github.com/pkasarda) ([#8](https://github.com/thanoskas/heatit_wifi/pull/8)). The parameter appears in neither the WiFi6 API specification nor the WiFi7 manuals, so the range was verified against a WiFi7 on firmware 0.1.16: it accepts 0 and 10 and rejects 11, -1 and any fractional value with HTTP 400.
     * The test suite passes again on current Home Assistant, which no longer accepts a device lookup by identifier, and now runs on Python 3.14. Also by [@pkasarda](https://github.com/pkasarda) ([#7](https://github.com/thanoskas/heatit_wifi/pull/7)).
