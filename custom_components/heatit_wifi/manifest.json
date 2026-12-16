@@ -1,6 +1,7 @@
 {
   "domain": "heatit_wifi",
   "name": "Heatit WiFi",
+  "categories": ["climate.thermostats_heating"],
   "codeowners": ["@thanoskas"],
   "config_flow": true,
   "dependencies": ["network"],
