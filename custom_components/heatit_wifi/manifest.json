@@ -11,6 +11,6 @@
   "issue_tracker": "https://github.com/thanoskas/heatit_wifi/issues",
   "quality_scale": "bronze",
   "requirements": [],
-  "version": "2.2.2",
+  "version": "2.3.0",
   "zeroconf": [{"type": "_tf._tcp.local."}]
 }
