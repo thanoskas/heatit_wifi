@@ -10,7 +10,7 @@ from homeassistant.config_entries import (
     ConfigEntry,
     ConfigFlow,
     ConfigFlowResult,
-    OptionsFlow,
+    OptionsFlowWithReload,
 )
 from homeassistant.const import CONF_HOST, CONF_NAME, CONF_SCAN_INTERVAL
 from homeassistant.core import callback
@@ -202,7 +202,7 @@ class HeatitWiFiConfigFlow(ConfigFlow, domain=DOMAIN):
         )
 
 
-class HeatitWiFiOptionsFlow(OptionsFlow):
+class HeatitWiFiOptionsFlow(OptionsFlowWithReload):
     """Change the polling interval or the device's address."""
 
     async def async_step_init(
@@ -211,6 +211,7 @@ class HeatitWiFiOptionsFlow(OptionsFlow):
         """Handle the options step."""
         errors: dict[str, str] = {}
         entry = self.config_entry
+        host_changed = False
 
         if user_input is not None:
             host = _normalize_host(user_input[CONF_HOST])
@@ -226,17 +227,18 @@ class HeatitWiFiOptionsFlow(OptionsFlow):
                     # thermostat, which would orphan all its entities.
                     errors["base"] = "different_device"
                 else:
-                    self.hass.config_entries.async_update_entry(
+                    host_changed = self.hass.config_entries.async_update_entry(
                         entry, data={**entry.data, CONF_HOST: host}
                     )
 
             if not errors:
-                return self.async_create_entry(
-                    title="",
-                    data={
-                        CONF_SCAN_INTERVAL: user_input[CONF_SCAN_INTERVAL],
-                    },
-                )
+                options = {CONF_SCAN_INTERVAL: user_input[CONF_SCAN_INTERVAL]}
+                if host_changed and options == dict(entry.options):
+                    # OptionsFlowWithReload only reloads when the options
+                    # themselves change, so a host-only edit has to ask for
+                    # the reload that picks up the new address.
+                    self.hass.config_entries.async_schedule_reload(entry.entry_id)
+                return self.async_create_entry(title="", data=options)
 
         schema = vol.Schema(
             {

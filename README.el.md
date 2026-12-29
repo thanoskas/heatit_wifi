@@ -34,14 +34,24 @@
 
 ## Εγκατάσταση
 
-### Τρόπος 1 — HACS (προτείνεται)
+### Τρόπος 1 — Marketplace (Home Assistant 2026.11 και νεότερο, προτείνεται)
+Η ενσωμάτωση βρίσκεται πλέον στον επίσημο κατάλογο της κοινότητας, οπότε δεν χρειάζεται να προσθέσετε τίποτα χειροκίνητα.
+1. Πηγαίνετε στο **Ρυθμίσεις → Marketplace** (η καρτέλα με την περιγραφή *Install community integrations, dashboard content, themes, and templates*) ή ανοίξτε απευθείας τη διεύθυνση `/marketplace` του Home Assistant σας.
+2. Μόνο την πρώτη φορά, αποδεχτείτε την ειδοποίηση του Marketplace: **I understand the risks and agree → Continue**.
+3. Αναζητήστε **Heatit WiFi** και πατήστε **Install**.
+4. Θα εμφανιστεί **Restart required** — πατήστε **Restart Home Assistant**.
+
+Δεν χρειάζεται ούτε λογαριασμός GitHub ούτε custom repository.
+
+### Τρόπος 2 — HACS (Home Assistant 2026.10 και παλαιότερο)
+Η έκδοση 2.3.0 και νεότερη θέλει Home Assistant 2026.11· σε παλαιότερο core το HACS σας δίνει την 2.2.2, που είναι η τελευταία που δουλεύει εκεί.
 1. Βεβαιωθείτε ότι έχετε εγκατεστημένο το [HACS](https://hacs.xyz/).
 2. Ανοίξτε το **HACS**, πατήστε το μενού **⋮** (πάνω δεξιά) και επιλέξτε **Custom repositories**.
 3. Repository: `https://github.com/thanoskas/heatit_wifi` — Type: **Integration** — πατήστε **Add**.
 4. Αναζητήστε **Heatit WiFi** στο HACS και πατήστε **Download**.
 5. Κάντε επανεκκίνηση του Home Assistant.
 
-### Τρόπος 2 — Χειροκίνητα
+### Τρόπος 3 — Χειροκίνητα
 1. Κατεβάστε την τελευταία έκδοση από τη σελίδα [Releases](https://github.com/thanoskas/heatit_wifi/releases).
 2. Αντιγράψτε τον φάκελο `custom_components/heatit_wifi` μέσα στον φάκελο `config/custom_components/` του Home Assistant (τελική διαδρομή: `config/custom_components/heatit_wifi/manifest.json`).
 3. Κάντε επανεκκίνηση του Home Assistant.

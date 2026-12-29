@@ -48,14 +48,24 @@ Both models expose the same local HTTP API (`/api/status`, `/api/parameters`, `/
 
 ## Installation
 
-### Option 1 — HACS (recommended)
+### Option 1 — Marketplace (Home Assistant 2026.11 and newer, recommended)
+This integration is part of the official community catalog, so there is nothing to add by hand.
+1. Go to **Settings → Marketplace** (the entry described as *Install community integrations, dashboard content, themes, and templates*), or open `/marketplace` on your Home Assistant directly.
+2. The first time only, accept the Marketplace notice: **I understand the risks and agree → Continue**.
+3. Search for **Heatit WiFi** and click **Install**.
+4. The repository then shows **Restart required** — click **Restart Home Assistant**.
+
+No GitHub account and no custom repository are needed.
+
+### Option 2 — HACS (Home Assistant 2026.10 and older)
+Version 2.3.0 and later need Home Assistant 2026.11; on an older core HACS offers you 2.2.2, which is the last version that runs there.
 1. Make sure [HACS](https://hacs.xyz/) is installed.
 2. Open **HACS**, click the **⋮** menu (top right) and choose **Custom repositories**.
 3. Repository: `https://github.com/thanoskas/heatit_wifi` — Type: **Integration** — click **Add**.
 4. Search for **Heatit WiFi** in HACS and click **Download**.
 5. Restart Home Assistant.
 
-### Option 2 — Manual
+### Option 3 — Manual
 1. Download the latest release from the [Releases](https://github.com/thanoskas/heatit_wifi/releases) page.
 2. Copy the folder `custom_components/heatit_wifi` into your Home Assistant `config/custom_components/` directory (final path: `config/custom_components/heatit_wifi/manifest.json`).
 3. Restart Home Assistant.
@@ -119,6 +129,10 @@ Unit tests use `pytest-homeassistant-custom-component` with a mocked device and 
 The device API is documented in `custom_components/heatit_wifi/docs/Heatit_WiFi6_OpenAPI_v70.yaml`. Parameters can also be changed directly with an HTTP POST to `/api/parameters`.
 
 ## Version history
+* **2.3.0**
+    * **Requires Home Assistant 2026.11 or newer.** The thermostat entity now uses the native temperature properties (`native_temperature_unit`, `native_current_temperature`, `native_target_temperature`); the names it used before are deprecated and stop working in Home Assistant 2027.11. Contributed by [@pkasarda](https://github.com/pkasarda) ([#6](https://github.com/thanoskas/heatit_wifi/pull/6)). Nothing changes in what the entity reports: setpoints stay in 0.5 °C steps between 5 and 40 °C, which is what the thermostat itself accepts.
+    * **The integration is now in the official community catalog** ([hacs/default#16532](https://github.com/hacs/default/pull/16532)), so it installs from the Marketplace by searching for it — no custom repository and no GitHub account. See [Installation](#installation).
+    * The options flow reloads through `OptionsFlowWithReload` instead of a config entry update listener. Home Assistant logged a usage warning for the old combination; a review note from [@frenck](https://github.com/frenck) pointed it out. Changing the host from the options dialog still reloads the entry.
 * **2.2.2**
     * Documentation and metadata only. The README now says plainly that a WiFi7 thermostat currently needs internet access of its own, see [Internet access](#internet-access): the integration is cloud-free, the device firmware is not yet. The manifest gained its Home Assistant category (`climate.thermostats_heating`).
 * **2.2.1**
