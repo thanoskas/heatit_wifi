@@ -1,1 +1,6 @@
 pytest-homeassistant-custom-component
+# habluetooth 10 renamed util.recover_adapter to recover_adapter_with_result,
+# which the conftest of pytest-homeassistant-custom-component 0.13.375 still
+# patches by the old name -> every fixture errors out. Drop the pin once a
+# newer pytest-homeassistant-custom-component is released.
+habluetooth<10
